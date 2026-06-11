@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rover Scout of the Philippines - Registration</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-animation">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-brand">🎖️ Rover Scout</div>
+      <div class="nav-links">
+        <a href="index.html" class="active">Register</a>
+        <a href="admin.html" target="_blank">Dashboard</a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content">
+      <!-- Header -->
+      <div class="header">
+        <div class="header-icon">🎖️</div>
+        <h1>Rover Scout of the Philippines</h1>
+        <p>Join our community of young leaders</p>
+      </div>
+
+      <!-- Form Container -->
+      <div class="glass-container">
+        <form id="registrationForm" class="registration-form">
+          <!-- Personal Information Section -->
+          <div class="form-section">
+            <h2 class="section-title">👤 Personal Information</h2>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="age">Age *</label>
+                <input type="number" id="age" name="age" required placeholder="Enter your age" min="1" max="100">
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Contact Number *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+              </div>
+            </div>
+          </div>
+
+          <!-- Address Section -->
+          <div class="form-section">
+            <h2 class="section-title">📍 Address Details</h2>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="address">Street Address</label>
+                <input type="text" id="address" name="address" placeholder="Enter your street address">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="barangay">Barangay</label>
+                <input type="text" id="barangay" name="barangay" placeholder="Enter barangay">
+              </div>
+              <div class="form-group">
+                <label for="city">City/Municipality</label>
+                <input type="text" id="city" name="city" placeholder="Enter city">
+              </div>
+              <div class="form-group">
+                <label for="province">Province</label>
+                <input type="text" id="province" name="province" placeholder="Enter province">
+              </div>
+            </div>
+          </div>
+
+          <!-- Rover Scout Information Section -->
+          <div class="form-section">
+            <h2 class="section-title">🏕️ Rover Scout Information</h2>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="roverScoutRank">Rover Scout Rank</label>
+                <select id="roverScoutRank" name="roverScoutRank">
+                  <option value="">Select your rank</option>
+                  <option value="Rover Scout">Rover Scout</option>
+                  <option value="Rover Scout First Class">Rover Scout First Class</option>
+                  <option value="Venturer">Venturer</option>
+                  <option value="Senior Venturer">Senior Venturer</option>
+                  <option value="Rover">Rover</option>
+                  <option value="Senior Rover">Senior Rover</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="troop">Troop/Group Number</label>
+                <input type="text" id="troop" name="troop" placeholder="Enter troop number">
+              </div>
+            </div>
+          </div>
+
+          <!-- Emergency Contact Section -->
+          <div class="form-section">
+            <h2 class="section-title">🆘 Emergency Contact</h2>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="emergencyContact">Contact Person Name</label>
+                <input type="text" id="emergencyContact" name="emergencyContact" placeholder="Enter emergency contact name">
+              </div>
+              <div class="form-group">
+                <label for="emergencyPhone">Contact Person Phone</label>
+                <input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="Enter emergency contact phone">
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Information Section -->
+          <div class="form-section">
+            <h2 class="section-title">💬 Additional Information</h2>
+            
+            <div class="form-group">
+              <label for="additionalInfo">Tell us more about yourself</label>
+              <textarea id="additionalInfo" name="additionalInfo" placeholder="Any additional information you'd like to share..." rows="4"></textarea>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <span>Submit Registration</span>
+              <span class="btn-icon">✓</span>
+            </button>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+          </div>
+
+          <!-- Success Message -->
+          <div id="successMessage" class="success-message" style="display: none;">
+            <div class="success-content">
+              <div class="success-icon">✓</div>
+              <h3>Registration Successful!</h3>
+              <p>Thank you for registering with Rover Scout of the Philippines. An email confirmation has been sent to our admin team.</p>
+              <button type="button" class="btn btn-primary" onclick="resetForm()">Register Another</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>🎖️ Rover Scout of the Philippines - Building Tomorrow's Leaders Today</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>

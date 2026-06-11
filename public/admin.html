@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Rover Scout Registrations</title>
+  <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+  <div class="background-animation">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="admin-container">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-brand">🎖️ Admin Dashboard</div>
+      <div class="nav-links">
+        <a href="index.html">Back to Registration</a>
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span id="connectionStatus">Connecting...</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="admin-content">
+      <!-- Header -->
+      <div class="admin-header">
+        <div class="header-info">
+          <h1>📊 Rover Scout Registrations</h1>
+          <p>Real-time registration dashboard with live updates</p>
+        </div>
+        <div class="header-stats">
+          <div class="stat-card">
+            <span class="stat-label">Total Registrations</span>
+            <span class="stat-value" id="totalCount">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Last Updated</span>
+            <span class="stat-value" id="lastUpdated">--:--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Container -->
+      <div class="table-container glass-container">
+        <div class="table-controls">
+          <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search by name, email, or phone...">
+          <button class="btn-export" onclick="exportToCSV()">📥 Export CSV</button>
+          <button class="btn-refresh" onclick="refreshData()">🔄 Refresh</button>
+        </div>
+
+        <div id="tableWrapper" class="table-wrapper">
+          <table class="registrations-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Barangay</th>
+                <th>City</th>
+                <th>Province</th>
+                <th>Scout Rank</th>
+                <th>Troop</th>
+                <th>Emergency Contact</th>
+                <th>Emergency Phone</th>
+                <th>Additional Info</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr class="empty-state">
+                <td colspan="16" style="text-align: center; padding: 40px;">
+                  <p style="color: #999;">No registrations yet. Waiting for submissions...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>🎖️ Rover Scout of the Philippines - Admin Dashboard</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal">
+    <div class="modal-content glass-container">
+      <div class="modal-header">
+        <h2>Registration Details</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body">
+        <!-- Details will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
