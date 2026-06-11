@@ -58,6 +58,7 @@ app.get('/api/registrations', (req, res) => {
 // Submit registration form
 app.post('/api/register', async (req, res) => {
   try {
+    console.log('📝 Received registration request...');
     const {
       firstName,
       lastName,
@@ -153,22 +154,24 @@ app.post('/api/register', async (req, res) => {
       `
     };
 
+    // Send email asynchronously (don't wait for it)
     transporter.sendMail(mailOptions, (error, info) => {
       if (error) {
-        console.log('Email error:', error);
+        console.log('⚠️ Email error (registration still saved):', error.message);
       } else {
-        console.log('Email sent:', info.response);
+        console.log('✅ Email sent successfully');
       }
     });
 
     // Notify all connected clients
     broadcastUpdate(registration);
 
+    // Return success immediately (email is being sent asynchronously)
     res.json({ success: true, message: 'Registration submitted successfully', registration });
 
   } catch (error) {
-    console.error('Registration error:', error);
-    res.status(500).json({ error: 'Registration failed' });
+    console.error('❌ Registration error:', error.message);
+    res.status(500).json({ error: error.message || 'Registration failed' });
   }
 });
 
